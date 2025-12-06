@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo usar el ciberespacio para aprender</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#1e88e5;
+      --primary-dark:#1976d2;
+      --accent:#4caf50;
+      --accent-2:#8e44ad;
+      --accent-3:#ff8a42;
+      --bg:#f3f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    /* alternate palette when body.purple */
+    body.purple{
+      --primary:#6c50ff;
+      --primary-dark:#5a3bda;
+      --accent:#8e44ad;
+      --accent-2:#4caf50;
+      --accent-3:#ff8a42;
+      --bg: linear-gradient(180deg,#fcfbff,#f3f0ff);
+    }
+
+    *{box-sizing:border-box}
+    body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: #0f172a; -webkit-font-smoothing:antialiased; }
+
+    /* NAV */
+    nav{ position:sticky; top:0; z-index:60; backdrop-filter: blur(6px); background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.45)); border-bottom:1px solid rgba(15,23,42,0.04); }
+    .nav-inner{ max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 18px; }
+    .logo{ font-weight:700; color:var(--primary); display:flex; gap:10px; align-items:center }
+    .nav-right{ margin-left:auto; display:flex; gap:8px; align-items:center }
+    .btn{ padding:8px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:600 }
+    .btn.primary{ background: linear-gradient(90deg,var(--primary-dark),var(--primary)); color:#fff }
+    .btn.ghost{ background:transparent; color:var(--primary); border:1px solid rgba(30,136,229,0.12) }
+
+    header { color: white; padding: 22px 0 6px; text-align: center; position:relative; overflow:hidden; }
+    .hero{ max-width:1100px; margin:14px auto; padding:28px 16px 22px; border-radius:14px; position:relative; z-index:2; background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.04)); box-shadow: 0 10px 30px rgba(16,24,40,0.06); display:flex; gap:18px; align-items:center; }
+    .hero-left{ flex:1 }
+    header h1{margin:0;font-size:26px; color:var(--primary-dark)}
+    header p{margin:8px 0 0; color:var(--muted)}
+    .hero-img{ width:320px; height:200px; object-fit:cover; border-radius:12px; box-shadow: 0 12px 30px rgba(16,24,40,0.12); transform: rotate(4deg); opacity:0.98 }
+
+    .container { max-width: 1100px; margin: 18px auto; padding: 0 16px 48px; }
+
+    .accordion { background: var(--card); margin-bottom: 14px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(15,23,42,0.06); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .accordion:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(16,24,40,0.06); }
+    .accordion-header { display:flex; align-items:center; gap:14px; padding: 16px 18px; cursor: pointer; background: linear-gradient(90deg, var(--primary-dark), var(--primary)); color: #fff; font-weight:600; }
+    .accordion-header .title{flex:1}
+    .chev{ width:18px; height:18px; transition: transform 0.28s cubic-bezier(.2,.9,.3,1); opacity:0.95 }
+    .accordion-content { max-height: 0; padding: 0 18px; background: var(--card); color: #0f172a; line-height:1.65; overflow: hidden; transition: max-height 0.42s cubic-bezier(.2,.9,.3,1), padding 0.2s ease; }
+    .accordion.open .accordion-content{ padding: 18px; max-height: 1400px; }
+    .small { font-size:14px; color:var(--muted) }
+    footer { text-align: center; padding: 28px; background: transparent; color: #475569; margin-top: 12px; }
+
+    .section-img{ width:160px; height:100px; object-fit:cover; border-radius:10px; float:right; margin-left:12px; box-shadow: 0 10px 30px rgba(16,24,40,0.06); }
+
+    @media (max-width:900px){ .hero{flex-direction:column; text-align:left} .hero-img{width:100%; height:180px} }
+    @media (max-width:720px){ header h1{font-size:20px} .accordion-header{font-size:15px} .section-img{width:100%;height:auto;float:none;margin:12px 0 0} }
+
+    .icon { width:44px; height:44px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.14); font-size:18px }
+    .accordion.open .accordion-header{ background: linear-gradient(90deg, var(--accent), var(--primary)); }
+
+    a.inline{ color:var(--primary); text-decoration:none; border-bottom:2px solid rgba(30,136,229,0.12); padding-bottom:2px }
+    .tag{ display:inline-block; padding:6px 10px; border-radius:999px; background:linear-gradient(90deg, rgba(142,68,173,0.12), rgba(79,70,229,0.06)); color:var(--accent-2); font-weight:600; font-size:13px; margin-right:8px }
+
+    /* section fade-in */
+    .fadein{ animation: fadeUp 0.6s ease both; }
+    @keyframes fadeUp{ from { opacity:0; transform: translateY(8px) } to { opacity:1; transform: translateY(0) } }
+
+    /* tiny helper for code block look */
+    .note{ background: linear-gradient(180deg,#fbfdff,#f8fbff); border-left:4px solid var(--primary); padding:10px 12px; border-radius:8px; color:#0b1220 }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">📚 <span style="font-size:16px">CiberAprende</span></div>
+      <div class="nav-right">
+        <button id="paletteBtn" class="btn ghost" title="Cambiar paleta">Cambiar paleta</button>
+        <button class="btn primary" id="downloadBtn">Descargar</button>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero fadein">
+      <div class="hero-left">
+        <h1>Cómo usar el ciberespacio para aprender</h1>
+        <p>Guía práctica de ciberciudadanía y aprendizaje en línea. Contiene recursos, técnicas y consejos para estudiar de forma segura y efectiva en internet.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; align-items:center">
+          <span class="tag">Educación</span>
+          <span class="tag">Seguridad</span>
+          <span class="tag">Herramientas</span>
+        </div>
+      </div>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f3b0a8d9b9a4e2c0b6b6a1c2b7f4b6f" alt="Ilustración aprendizaje en línea" loading="lazy">
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- existing accordions with subtle fade -->
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">📘</div>
+        <div class="title">¿Qué es aprender en el ciberespacio?</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <img class="section-img" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b1a4d4f6c5eae1a6f5d7f3c0d2a9c8b" alt="estudiante en computadora" loading="lazy">
+        <p>Aprender en el ciberespacio significa utilizar herramientas digitales como videos, páginas web, aplicaciones, plataformas educativas y redes para adquirir nuevos conocimientos. Es una forma de estudiar que permite acceder a información desde cualquier lugar, a cualquier hora y a tu propio ritmo.</p>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">❓</div>
+        <div class="title">¿Por qué es importante aprender en línea?</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <img class="section-img" src="https://images.unsplash.com/photo-1517260919479-69d7f5f6e6b5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=bd2b9f8c2a1f4c6d8e4b2a3f5c6d7e8f" alt="biblioteca digital" loading="lazy">
+        <p>El aprendizaje en línea permite acceder a información ilimitada y actualizada, desarrolla autonomía, habilidades digitales y pensamiento crítico. Es flexible y económico, y facilita continuar formándose sin depender de un solo lugar o maestro.</p>
+        <p class="small">Tip: combina material en video con lecturas y ejercicios para reforzar el aprendizaje.</p>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">⚖️</div>
+        <div class="title">Ventajas y desventajas</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <h4 class="small">Ventajas</h4>
+        <ul>
+          <li>Puedes estudiar desde cualquier sitio.</li>
+          <li>Accedes a contenido actualizado diariamente.</li>
+          <li>Encuentras cursos, videos, libros digitales y ejercicios interactivos.</li>
+          <li>Aprendes a tu propio ritmo y desarrollas habilidades tecnológicas.</li>
+        </ul>
+        <h4 class="small">Desventajas</h4>
+        <ul>
+          <li>Distracciones como redes sociales y videojuegos pueden reducir la concentración.</li>
+          <li>No siempre es fácil comprobar si la información es confiable.</li>
+          <li>Requiere conexión a internet.</li>
+          <li>Puede costar mantener la motivación sin supervisión.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">🔎</div>
+        <div class="title">Fuentes confiables</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <p>Usa sitios reconocidos para aprender de forma segura y correcta: plataformas educativas como Khan Academy y Coursera; bibliotecas digitales; videos de canales educativos verificados; enciclopedias y artículos revisados por expertos; sitios gubernamentales o institucionales.</p>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">🧭</div>
+        <div class="title">Estrategias para aprender mejor en línea</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <img class="section-img" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b3a4d1e2b5c6d7e8f9a0b1c2d3e4f5a" alt="organización y estudio" loading="lazy">
+        <ul>
+          <li>Organiza tu tiempo y crea una rutina de estudio con bloques definidos.</li>
+          <li>Toma apuntes mientras ves videos o lees artículos y resume con tus propias palabras.</li>
+          <li>Verifica la información en más de una fuente.</li>
+          <li>Haz ejercicios prácticos y pequeñas actividades para reforzar lo aprendido.</li>
+          <li>Evita distracciones cerrando aplicaciones que no necesites durante el estudio.</li>
+        </ul>
+        <p>Ejemplo: para estudiar matemáticas, mira una explicación en video, realiza ejercicios, crea un resumen con ejemplos propios y practica problemas adicionales cada día.</p>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">🛠️</div>
+        <div class="title">Herramientas digitales útiles</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <ul>
+          <li>Videos educativos y tutoriales.</li>
+          <li>Plataformas de cursos: Khan Academy, Coursera, edX.</li>
+          <li>Aplicaciones para tomar notas y organizar tareas.</li>
+          <li>Diccionarios, traductores y simuladores interactivos.</li>
+          <li>Foros de preguntas y respuestas para resolver dudas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">🔒</div>
+        <div class="title">Consejos de navegación segura</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <ul>
+          <li>No compartas datos personales en espacios públicos.</li>
+          <li>Verifica si el sitio web es seguro antes de ingresar información.</li>
+          <li>No descargues archivos de fuentes desconocidas.</li>
+          <li>Usa contraseñas fuertes y activa la verificación en dos pasos cuando sea posible.</li>
+          <li>Consulta a un adulto o profesor ante cualquier duda o situación sospechosa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- New sections inserted previously -->
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">🏫</div>
+        <div class="title">Plataformas confiables para aprender en el ciberespacio</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <p>Plataformas educativas abiertas que pueden usarse para estudiar y complementar clases:</p>
+        <ul>
+          <li><strong>Khan Academy</strong> — cursos gratuitos de matemáticas, ciencias e historia, con ejercicios interactivos. <a class="inline" href="https://www.khanacademy.org" target="_blank">Acceder</a></li>
+          <li><strong>Coursera</strong> — cursos en línea creados por universidades y empresas reconocidas. <a class="inline" href="https://www.coursera.org" target="_blank">Acceder</a></li>
+          <li><strong>edX</strong> — cursos gratuitos y certificados impartidos por instituciones como Harvard y MIT. <a class="inline" href="https://www.edx.org" target="_blank">Acceder</a></li>
+          <li><strong>Duolingo</strong> — plataforma ideal para aprender idiomas mediante práctica diaria. <a class="inline" href="https://www.duolingo.com" target="_blank">Acceder</a></li>
+          <li><strong>TED-Ed</strong> — videos cortos y lecciones que explican ideas y conceptos de forma clara y atractiva. <a class="inline" href="https://www.ted.com/ted-ed" target="_blank">Acceder</a></li>
+        </ul>
+        <p class="small"></p>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">🧠</div>
+        <div class="title">Técnicas y métodos para aprender mejor</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <p>Prácticas concretas que mejoran la retención y la organización del estudio:</p>
+        <ul>
+          <li><strong>Método Pomodoro</strong> — estudiar 25 minutos y descansar 5 para mantener la concentración.</li>
+          <li><strong>Tomar apuntes digitales</strong> — usar OneNote, Notion o Google Docs para organizar ideas y recursos.</li>
+          <li><strong>Aprender haciendo</strong> — alternar entre ver contenido y practicar inmediatamente.</li>
+          <li><strong>Mapas mentales</strong> — crear resúmenes visuales con Coggle o MindMeister.</li>
+          <li><strong>Notificaciones inteligentes</strong> — configurar recordatorios para las tareas importantes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">⛔</div>
+        <div class="title">Cómo evitar distracciones mientras estudias</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <p>Estrategias sencillas para reducir interrupciones y mantener el foco:</p>
+        <ul>
+          <li>Usar extensiones que bloqueen redes sociales (por ejemplo StayFocusd o Forest).</li>
+          <li>Estudiar en un navegador o perfil dedicado solo para las tareas escolares.</li>
+          <li>Desactivar notificaciones del teléfono por 30–45 minutos.</li>
+          <li>Trabajar con una sola pestaña y organizar archivos en carpetas claras.</li>
+          <li>Planificar descansos cortos entre bloques de estudio para evitar fatiga.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">🛡️</div>
+        <div class="title">Buenas prácticas de seguridad digital para estudiantes</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <p>Acciones concretas para proteger la identidad y datos personales en línea:</p>
+        <ul>
+          <li>Usar contraseñas únicas y fuertes para cada cuenta.</li>
+          <li>Activar la verificación en dos pasos (2FA) siempre que sea posible.</li>
+          <li>Comprobar que los sitios usan HTTPS antes de enviar información.</li>
+          <li>No descargar archivos de fuentes desconocidas ni compartir contraseñas.</li>
+          <li>Revisar permisos de aplicaciones y configurar la privacidad en redes sociales.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">✅</div>
+        <div class="title">Cómo evaluar si una información es confiable</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <p>Pautas rápidas para identificar información confiable:</p>
+        <ul>
+          <li>Verifica el autor y su afiliación.</li>
+          <li>Comprueba la fecha de publicación y si los datos están actualizados.</li>
+          <li>Busca la misma información en otras fuentes reconocidas.</li>
+          <li>Evita sitios con exceso de anuncios o titulares sensacionalistas.</li>
+          <li>Revisa las referencias o bibliografía cuando estén disponibles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion fadein">
+      <div class="accordion-header">
+        <div class="icon">📚</div>
+        <div class="title">Fuentes y referencias</div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="accordion-content">
+        <p>Referencias útiles para ampliar información y citas. Todas son páginas oficiales y confiables:</p>
+        <ul>
+          <li><a class="inline" href="https://www.khanacademy.org" target="_blank">Khan Academy</a> — plataforma gratuita con cursos interactivos de múltiples materias.</li>
+          <li><a class="inline" href="https://www.coursera.org" target="_blank">Coursera</a> — cursos creados por universidades como Yale, Stanford y empresas como Google.</li>
+          <li><a class="inline" href="https://www.edx.org" target="_blank">edX</a> — cursos abiertos de instituciones como Harvard, MIT, Boston University y más.</li>
+          <li><a class="inline" href="https://www.unesco.org" target="_blank">UNESCO</a> — informes sobre alfabetización digital, seguridad y educación global.</li>
+          <li><a class="inline" href="https://www.commonsensemedia.org" target="_blank">Common Sense Media</a> — consejos de seguridad digital para estudiantes y familias.</li>
+          <li><a class="inline" href="https://edu.google.com" target="_blank">Google for Education</a> — herramientas, guías de estudio y recursos para escuelas.</li>
+          <li><a class="inline" href="https://www.ted.com/ted-ed" target="_blank">TED-Ed</a> — lecciones animadas para comprender conceptos complejos de manera clara.</li>
+        </ul>
+        <p class="small"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Material preparado como parte del proyecto de Ciberciudadanía • 2025</p>
+  </footer>
+
+  <script>
+  // Improved accordion behavior: wait for DOM ready and use safe checks
+  document.addEventListener('DOMContentLoaded', function(){
+    // Ensure all chevrons have an initial transform
+    document.querySelectorAll('.chev').forEach(c => c.style.transform = 'rotate(0deg)');
+
+    document.querySelectorAll('.accordion-header').forEach(h => {
+      h.style.cursor = 'pointer';
+      h.addEventListener('click', function (e) {
+        const acc = this.parentElement;
+        if (!acc) return;
+
+        const currentlyOpen = document.querySelector('.accordion.open');
+        if (currentlyOpen && currentlyOpen !== acc) {
+          currentlyOpen.classList.remove('open');
+          const prevChev = currentlyOpen.querySelector('.chev');
+          if (prevChev) prevChev.style.transform = 'rotate(0deg)';
+        }
+
+        const isOpen = acc.classList.toggle('open');
+
+        // reset all chevrons then rotate the active one (safe if some are missing)
+        document.querySelectorAll('.chev').forEach(c => c.style.transform = 'rotate(0deg)');
+        const chev = acc.querySelector('.chev');
+        if (chev) chev.style.transform = isOpen ? 'rotate(90deg)' : 'rotate(0deg)';
+      });
+    });
+
+    // open first accordion by default and rotate its chev
+    const first = document.querySelector('.accordion');
+    if (first) {
+      first.classList.add('open');
+      const c = first.querySelector('.chev');
+      if (c) c.style.transform = 'rotate(90deg)';
+    }
+
+    // palette toggle
+    const paletteBtn = document.getElementById('paletteBtn');
+    if (paletteBtn) paletteBtn.addEventListener('click', () => {
+      document.body.classList.toggle('purple');
+    });
+
+    // download button: create simple file from HTML (user can save as .html)
+    const dl = document.getElementById('downloadBtn');
+    if (dl) dl.addEventListener('click', () => {
+      const content = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([content], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'ciberaprende.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+  });
+</script>
+</body>
+</html>
